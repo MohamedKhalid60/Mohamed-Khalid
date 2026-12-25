@@ -11,6 +11,12 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light')
+
+useEffect(() => {
+  document.documentElement.dataset.theme = theme
+  localStorage.setItem('theme', theme)
+}, [theme])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -36,6 +42,13 @@ export default function Header() {
           <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>
             Hire me
           </a>
+          <button
+  className="theme-toggle"
+  aria-label="Toggle dark mode"
+  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+>
+  {theme === 'dark' ? '☀️' : '🌙'}
+</button>
         </nav>
 
         <button

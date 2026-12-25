@@ -236,4 +236,102 @@ mask-image: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transpare
 /* تقصير ارتفاع الكارد أكتر */
 .project-media { height: 112px; }
 .project-body { padding: 13px 15px; }
-.tags { margin: 9px 0; }
+.tags { margin: 9px 0; }/* ===== Dark Mode ===== */
+.theme-toggle {
+  background: var(--card);
+  border: 1px solid var(--border);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  font-size: 17px;
+  display: grid; place-items: center;
+  transition: transform .3s, background .3s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { transform: rotate(20deg) scale(1.08); }
+
+:root[data-theme="dark"] {
+  --navy: #e8f2f8;
+  --bg: #0a1620;
+  --text: #d7e5ee;
+  --muted: #93a9b8;
+  --card: #122635;
+  --border: #1f3a4d;
+  --shadow: 0 14px 34px rgba(0, 0, 0, .45);
+}
+:root[data-theme="dark"] body { background: var(--bg); }
+:root[data-theme="dark"] .header-inner {
+  background: rgba(18, 38, 53, .78);
+  border-color: rgba(255, 255, 255, .08);
+}
+:root[data-theme="dark"] .header.scrolled .header-inner {
+  background: rgba(18, 38, 53, .94);
+}
+:root[data-theme="dark"] .nav a:hover { background: #1b3549; color: #fff; }
+:root[data-theme="dark"] .btn.ghost { background: transparent; }
+:root[data-theme="dark"] .tags span { background: #1b3549; color: #9fd8d4; }
+:root[data-theme="dark"] .cert-icon { background: linear-gradient(140deg, #17384a, #12303c); }
+:root[data-theme="dark"] .language-bar { background: #1b3549; }
+:root[data-theme="dark"] .blob { opacity: .12; }
+@media (max-width: 760px) {
+  :root[data-theme="dark"] .nav { background: rgba(18, 38, 53, .97); }
+}/* ===== Dark Mode: Skills & Languages & Contact ===== */
+:root[data-theme="dark"] .skills span {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+:root[data-theme="dark"] .language {
+  background: var(--card);
+  border-color: var(--border);
+}
+:root[data-theme="dark"] .contact-links a {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+/* ===== هيدر أشيك ===== */
+.header { top: 18px; padding: 0 20px; }
+.header-inner {
+  max-width: 1040px;
+  padding: 8px 10px 8px 16px;
+  background: rgba(255, 255, 255, .62);
+  backdrop-filter: blur(20px) saturate(1.7);
+  border: 1px solid rgba(14, 149, 144, .18);
+  box-shadow: 0 12px 34px rgba(6, 40, 61, .10), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.logo { font-size: 19px; letter-spacing: .2px; }
+.logo-mark {
+  width: 36px; height: 36px; border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(14, 149, 144, .35);
+}
+.nav { gap: 2px; }
+.nav a {
+  font-size: 14.5px; padding: 8px 13px; color: var(--muted);
+  position: relative; transition: color .25s, background .25s;
+}
+.nav a:hover { background: rgba(14, 149, 144, .10); color: var(--navy); }
+.nav .nav-cta {
+  padding: 10px 20px; margin-inline-start: 10px;
+  box-shadow: 0 10px 22px rgba(14, 149, 144, .32);
+}
+.theme-toggle {
+  width: 38px; height: 38px; margin-inline-start: 8px;
+  background: rgba(14, 149, 144, .10);
+  border: 1px solid rgba(14, 149, 144, .22);
+  color: var(--primary);
+  font-size: 19px; line-height: 1;
+}
+.theme-toggle:hover {
+  background: rgba(14, 149, 144, .18);
+  transform: rotate(-14deg) scale(1.06);
+}
+:root[data-theme="dark"] .header-inner {
+  background: rgba(16, 34, 48, .72);
+  border-color: rgba(159, 216, 212, .16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255,255,255,.06);
+}
+:root[data-theme="dark"] .theme-toggle {
+  background: rgba(159, 216, 212, .12);
+  border-color: rgba(159, 216, 212, .25);
+  color: #f4c95d;
+}
