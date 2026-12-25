@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react'
+
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#certificates', label: 'Certificates' },
+  { href: '#languages', label: 'Languages' },
+]
+
+export default function Header() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+      <div className="header-inner">
+        <a className="logo" href="#top" onClick={() => setOpen(false)}>
+          <span className="logo-mark">M</span>
+          Khalid<span className="logo-dot">.</span>
+        </a>
+
+        <nav className={`nav ${open ? 'open' : ''}`}>
+          {links.map((link) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              {link.label}
+            </a>
+          ))}
+          <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>
+            Hire me
+          </a>
+        </nav>
+
+        <button
+          className={`burger ${open ? 'open' : ''}`}
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <span /><span /><span />
+        </button>
+      </div>
+    </header>
+  )
+}
