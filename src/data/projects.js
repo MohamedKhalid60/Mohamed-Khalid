@@ -31,6 +31,6 @@ export const fallbackProjects = [
     id: 'horus-vision', order: 5, featured: false,
     title: 'Horus Vision', category: 'Graduation Project',
     description: 'A tourism application using AI image recognition to identify landmarks. I led the frontend work in a team of seven members.',
-    tech: ['React.js', 'Bootstrap', 'AI API Integration'], imageUrl: '/horusguide.png', liveUrl: '', githubUrl: 'https://github.com/MohamedKhalid60/Horus-Guide',
+    tech: ['React.js', 'Bootstrap', 'AI API Integration'], imageUrl: '/horusguide.png', liveUrl: 'https://horus-guide.vercel.app', githubUrl: 'https://github.com/MohamedKhalid60/Horus-Guide',
   },
 ]
