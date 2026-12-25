@@ -42,15 +42,15 @@ useEffect(() => {
           <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>
             Hire me
           </a>
-          <button
+         
+        </nav>
+ <button
   className="theme-toggle"
   aria-label="Toggle dark mode"
   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
 >
   {theme === 'dark' ? '☀️' : '🌙'}
 </button>
-        </nav>
-
         <button
           className={`burger ${open ? 'open' : ''}`}
           aria-label="Menu"
