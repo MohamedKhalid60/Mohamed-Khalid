@@ -9,7 +9,7 @@ export const profile = {
   email: 'mohamedkhalid2682002@gmail.com',
   github: 'https://github.com/MohamedKhalid60',
   linkedin: 'https://www.linkedin.com/in/mohamed-khalid-153092301/',
-  photo: 'src/data/profile.png', // حط صورتك في public/profile.JPEG
+ photo: '/profile.png', // حط صورتك في public/profile.JPEG
   whatsapp: 'https://wa.me/201007536638',
   summary:
     'I am a Full Stack Web Developer & UI/UX Designer passionate about creating modern, responsive, and user-friendly websites. I turn ideas into functional digital experiences through clean code, thoughtful design, and attention to detail.',
