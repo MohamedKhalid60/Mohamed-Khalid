@@ -1,5 +1,3 @@
-// المشاريع دي بتظهر لو Firebase لسه مش متوصّل أو فاضي.
-// أول ما تضيف مشاريع في Firestore Collection اسمها projects، هي اللي هتظهر بدل دي.
 export const fallbackProjects = [
   {
     id: 'sealink', order: 2, featured: true,
